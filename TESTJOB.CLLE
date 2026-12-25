@@ -1,0 +1,53 @@
+/**************************************************************+
+ *  Program:                                                  +
+ *  Description:                                               +
+ *                                                             +
+ *  Author:                                                    +
+ *  Date:                                                      +
+ *                                                             +
+ *  Change Log:                                                +
+ *                                                             +
+ **************************************************************/
+ Start:     Pgm
+/* Start:      Pgm            (&i_Parm0001 &o_Parm0001) */
+
+/*          Dcl        &i_Parm0001    *Char            10  */
+/*          Dcl        &o_Parm0001    *Char            10  */
+
+            Dcl        &Msg           *Char           256
+
+            Dcl        &MsgId         *Char             7
+            Dcl        &MsgDta        *Char           256
+            Dcl        &MsgF          *Char            10
+            Dcl        &MsgfLib       *Char            10
+            Dcl        &ErrorSw       *Lgl
+
+            Copyright  '© your company.'
+
+            MonMsg     Cpf0000 Exec(Goto Error)
+            ChgVar     &Msg ('Starting job ...')
+            SndPgmMsg  MsgID(Cpf9898) MsgF(QCpfMsg) +
+                         MsgDta(&Msg) MsgType(*Status) ToPgmQ(*Ext)
+
+             DLYJOB     DLY(120)
+
+
+            /*  All Done                                        */
+            Return
+
+Error:      If         Cond(&ErrorSw) Then(SndPgmMsg  MsgID(Cpf9999) MsgF(QCpfMsg) +
+                         MsgType(*Escape))
+            ChgVar     &ErrorSw    '1'
+
+Error2:     RcvMsg     MsgType(*Diag) MsgDta(&MsgDta) MsgID(&MsgID) MsgF(&MsgF) +
+                         SndMsgFLib(&MsgFLib)
+
+            If         (&MsgID =   ' ') Goto Error3
+            SndPgmMsg  MsgID(&MsgID) MsgF(&MsgFLib/&Msgf) MsgDta(&MsgDta) MsgType(*Diag)
+            Goto       Error2
+
+Error3:     RcvMsg     MsgType(*Excp) MsgDta(&MsgDta) MsgID(&MsgID) MsgF(&MsgF) +
+                         SndMsgFLib(&MsgFLib)
+            SndPgmMsg  MsgID(&MsgID) MsgF(&MsgFLib/&MsgF) MsgDta(&MsgDta) MsgType(*Escape)
+
+            EndPgm

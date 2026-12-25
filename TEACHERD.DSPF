@@ -1,0 +1,139 @@
+     A*%%TS  SD  20261214  051646  MICHAWDA    REL-V7R4M0  5770-WDS
+     A*%%EC
+     A                                      DSPSIZ(24 80 *DS3)
+     A          R TADDR
+     A*%%TS  SD  20261214  015753  MICHAWDA    REL-V7R4M0  5770-WDS
+     A                                      CA05(05 'Refresh/clear')
+     A                                      CA12(12 'previous/cancel')
+     A                                      CF06(06 'add record to DB')
+     A                                  1 30'Add New Teacher Record'
+     A                                      COLOR(WHT)
+     A                                  1 67DATE
+     A                                      EDTCDE(Y)
+     A                                  2 67TIME
+     A                                  1  2USER
+     A                                  8  5'Name            :'
+     A                                  9  5'Mobile Number   :'
+     A                                 10  5'Email Address   :'
+     A                                 11  5'City            :'
+     A                                 12  5'Status          :'
+     A            TANAME        30A  I  8 24
+     A            TAMOBNBR      10S 0I  9 24
+     A            TAEMAIL       30A  I 10 24
+     A            TACITY        30A  I 11 24
+     A            TASTS          1A  I 12 24
+     A            TAMSG         65A  O 24  2COLOR(WHT)
+     A                                 23  3'F5-Refresh/Clear'
+     A                                      DSPATR(BL)
+     A                                      COLOR(BLU)
+     A                                 23 24'F6-Add to DB'
+     A                                      COLOR(BLU)
+     A                                 23 46'F12-Previous'
+     A                                      COLOR(BLU)
+     A          R TDELR
+     A*%%TS  SD  20261211  013957  MICHAWDA    REL-V7R4M0  5770-WDS
+     A                                      CA03(03 'exit')
+     A                                      CF07(07 'delete confirm')
+     A                                      CA12(12 'cancel')
+     A                                  1  2USER
+     A                                  1 30'Delete Teacher Record'
+     A                                      COLOR(WHT)
+     A                                  1 67DATE
+     A                                      EDTCDE(Y)
+     A                                  2 67TIME
+     A                                  7  7'Id                  :'
+     A            TDID          10S 0O  7 30
+     A                                  8  7'Name                :'
+     A            TDNAME        30A  O  8 30
+     A                                  9  7'Mobile Number       :'
+     A            TDMOBNBR      10S 0O  9 30
+     A                                 10  7'City                :'
+     A            TDCITY        30A  O 10 30
+     A                                 11  7'Status              :'
+     A            TDSTS          1A  O 11 30
+     A                                 23  3'F3-Exit   F7-Delete               -
+     A                                                          F12-Delete'
+     A                                      COLOR(BLU)
+     A            TDMSG         65A  O 24  3
+     A          R TUPDR
+     A*%%TS  SD  20261211  020821  MICHAWDA    REL-V7R4M0  5770-WDS
+     A                                      CA03(03 'exit')
+     A                                      CA05(05 'refresh/clear')
+     A                                      CF08(08 'update')
+     A                                      CA12(12 'cancel/previous')
+     A                                  1  2USER
+     A                                  1 30'Update Record'
+     A                                      COLOR(WHT)
+     A                                  1 68DATE
+     A                                      EDTCDE(Y)
+     A                                  2 68TIME
+     A                                  7  3'Name             :'
+     A                                  8  3'Mobile Number    :'
+     A                                  9  3'Email Address    :'
+     A                                 10  3'City             :'
+     A                                 11  3'Status           :'
+     A                                 23  3'F3-Exit   F5-Clear All   F8-Update-
+     A                                                             F12-Cancel'
+     A                                      COLOR(BLU)
+     A            TUMSG         65A  O 24  3COLOR(WHT)
+     A            TUNAME        30A  B  7 23
+     A            TUMOBNBR      10S 0B  8 23
+     A            TUEML         30A  B  9 23
+     A            TUCITY        30A  B 10 23
+     A            TUSTS          1A  B 11 23
+     A          R TSFILE                    SFL
+     A*%%TS  SD  20261214  045234  MICHAWDA    REL-V7R4M0  5770-WDS
+     A  40                                  SFLNXTCHG
+     A            TVOPT          1A  I 10  4
+     A            TVNAME        15A  O 10  9
+     A            TVMOBNBR      10S 0O 10 27
+     A            TVEMAIL       15A  O 10 39
+     A            TVCITY        12A  O 10 58
+     A            TVSTS          1A  O 10 75
+     A          R TSCTL                     SFLCTL(TSFILE)
+     A*%%TS  SD  20261214  051646  MICHAWDA    REL-V7R4M0  5770-WDS
+     A                                      CA03(03 'exit')
+     A                                      CA05(05 'refresh')
+     A                                      CF06(06 'add new record')
+     A                                      CF07(07 'ProcessSelection')
+     A                                      OVERLAY
+     A  30                                  SFLDSP
+     A  31                                  SFLDSPCTL
+     A  32                                  SFLCLR
+     A  33                                  SFLEND(*MORE)
+     A                                      SFLSIZ(0100)
+     A                                      SFLPAG(0005)
+     A                                  1  2USER
+     A                                  1 35'View Records'
+     A                                  1 68DATE
+     A                                      EDTCDE(Y)
+     A                                  2 68TIME
+     A                                  6  4'2-Edit   4-Delete   5-View'
+     A                                      COLOR(BLU)
+     A                                  8  4'Opt'
+     A                                      COLOR(WHT)
+     A                                  8 11'Name'
+     A                                      COLOR(WHT)
+     A                                  8 27'Phone No'
+     A                                      COLOR(WHT)
+     A                                  8 40'Email Id'
+     A                                      COLOR(WHT)
+     A                                  8 60'City'
+     A                                      COLOR(WHT)
+     A                                  8 74'Status'
+     A                                      COLOR(WHT)
+     A                                  9  4'--   ---------------   ---------- -
+     A                                       ---------------    ------------   -
+     A                                       ---'
+     A                                      COLOR(WHT)
+     A                                  3  4'Search Name Containing :'
+     A                                      COLOR(WHT)
+     A            TVSRCH        15A  I  3 30
+     A          R TVFOOTR
+     A*%%TS  SD  20261214  051646  MICHAWDA    REL-V7R4M0  5770-WDS
+     A                                      OVERLAY
+     A                                 23  2'F3-Exit  F5-Refresh  F6-Add'
+     A                                      COLOR(BLU)
+     A            TVMSG         65A  O 24  2COLOR(WHT)
+     A                                 23 32'F7-Process Selection'
+     A                                      COLOR(BLU)
